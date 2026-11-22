@@ -19,7 +19,7 @@ export default function Contact() {
         <div className="contact-info">
           <div className="contact-item">
             <h3>Email</h3>
-            <a href="mailto:hello@dhruva.com">hello@dhruva.com</a>
+            <a href="mailto:hello@weddingsbydhruva.com">hello@weddingsbydhruva.com</a>
           </div>
           <div className="contact-item">
             <h3>Phone</h3>
@@ -28,6 +28,24 @@ export default function Contact() {
           <div className="contact-item">
             <h3>Studio</h3>
             <p>123 Celebration Lane,<br />Mumbai, India</p>
+          </div>
+          <div className="contact-map-panel">
+            <div className="contact-map-frame">
+              <iframe
+                title="Weddings by Dhruva location map"
+                src="https://www.google.com/maps?q=Weddings%20by%20Dhruva%2C%20Bengaluru%2C%20Karnataka&z=17&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <a
+                className="contact-map-overlay"
+                href="https://maps.app.goo.gl/Hr8kT1pZGJEdSYMF9"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Weddings by Dhruva location in Google Maps"
+              ></a>
+            </div>
+            <p className="contact-map-address">Weddings by Dhruva, Bengaluru, Karnataka, India</p>
           </div>
         </div>
         <form className="contact-form" onSubmit={handleSubmit}>

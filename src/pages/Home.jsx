@@ -3,6 +3,7 @@ import StreetHero from '../components/StreetHero.jsx';
 import WeddingCompany from '../components/WeddingCompany.jsx';
 import WhyChooseDhruva from '../components/WhyChooseDhruva.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
+import ContactSection from '../components/ContactSection.jsx';
 
 export default function Home() {
   const wrapRef = useRef(null);
@@ -37,6 +38,7 @@ export default function Home() {
       </section>
       <WhyChooseDhruva />
       <HowItWorks />
+      <ContactSection />
     </>
   );
 }
