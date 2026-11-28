@@ -124,6 +124,9 @@ export function initGoldHover(root = document) {
       if (img.closest('.header')) return;
       if (img.closest('.site-footer')) return;
       if (img.closest('.contact-visual')) return;
+      if (img.closest('.gallery-studio')) return;
+      if (img.closest('.gallery-grid')) return;
+      if (img.closest('.gallery-modal')) return;
       if ((img.width || 0) < 8 && (img.height || 0) < 8) return;
       if (!img.complete || !img.naturalWidth) {
         img.addEventListener('load', () => attachGoldHover(img), { once: true });
@@ -139,11 +142,11 @@ export function initGoldHover(root = document) {
       m.addedNodes.forEach((node) => {
         if (node.nodeType !== 1) return;
         if (node.tagName === 'IMG') {
-          if (!node.closest('.street-copy') && !node.closest('.header') && !node.closest('.site-footer') && !node.closest('.contact-visual')) attachGoldHover(node);
+          if (!node.closest('.street-copy') && !node.closest('.header') && !node.closest('.site-footer') && !node.closest('.contact-visual') && !node.closest('.gallery-studio') && !node.closest('.gallery-grid') && !node.closest('.gallery-modal')) attachGoldHover(node);
         }
         if (node.querySelectorAll) {
           node.querySelectorAll('img').forEach((img) => {
-            if (!img.closest('.street-copy') && !img.closest('.header') && !img.closest('.site-footer') && !img.closest('.contact-visual')) attachGoldHover(img);
+            if (!img.closest('.street-copy') && !img.closest('.header') && !img.closest('.site-footer') && !img.closest('.contact-visual') && !img.closest('.gallery-studio') && !img.closest('.gallery-grid') && !img.closest('.gallery-modal')) attachGoldHover(img);
           });
         }
       });

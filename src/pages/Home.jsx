@@ -4,10 +4,12 @@ import WeddingCompany from '../components/WeddingCompany.jsx';
 import WhyChooseDhruva from '../components/WhyChooseDhruva.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import ContactSection from '../components/ContactSection.jsx';
+import GalleryStudio from '../components/GalleryStudio.jsx';
 
 export default function Home() {
   const wrapRef = useRef(null);
   const panelRef = useRef(null);
+  const streetRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -18,6 +20,9 @@ export default function Home() {
       const p = Math.min(1, Math.max(0, -rect.top / total));
       const reveal = Math.min(1, p / 0.7);
       panelRef.current.style.transform = `translateY(${(1 - reveal) * 100}%)`;
+      if (streetRef.current) {
+        streetRef.current.style.opacity = String(Math.max(0, 1 - p / 0.22));
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -28,7 +33,7 @@ export default function Home() {
     <>
       <section className="scroll-wrap" ref={wrapRef}>
         <div className="scroll-stage">
-          <div className="stage-street">
+          <div className="stage-street" ref={streetRef}>
             <StreetHero />
           </div>
           <div className="stage-panel" ref={panelRef}>
@@ -36,6 +41,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <GalleryStudio />
       <WhyChooseDhruva />
       <HowItWorks />
       <ContactSection />
